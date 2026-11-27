@@ -185,6 +185,9 @@ The fitting step computes polynomial velocity coefficients for each cell a parti
 !!! tip "Transient models: reuse one `WaterlooConfig` (since 0.1.9)"
     A cell's fit depends on its flows only through one small matrix, which depends only on the cell's shape. The `WaterlooConfig` keeps that matrix for every cell visited, so refitting the same grid to new flows in each time step costs about a microsecond per cell instead of about a millisecond. Create the config once and pass the same object to `fit_waterloo()` at every step. A kept config holds about 4 KB per visited cell: after a run that visits very many cells, call `waterloo_cfg.clear_cache()`, and use one config per grid. `waterloo_cfg.cache_info()` reports what is held.
 
+!!! tip "Transient models run as a chain of runs, with dispersion (since 0.1.10)"
+    Particles restarted from where the last run left them, with the same IDs, draw new random numbers by themselves: the default key is the ID and the start x and y. Until 0.1.9 the ID alone was the key, and every restart replayed the same draws, so N restarts gave up to N times the variance. To compare scenarios, or to take finite-difference derivatives, through such a chain, add a `seed` to the configuration: give each run of the chain its own seed (for example the stress period's number) and every scenario the same seeds. The same seed in successive runs of a chain replays the draws. See [Deterministic Seeding](../reference/dispersion-methods.md#deterministic-seeding).
+
 ## Creating the Configuration
 
 Build the configuration as a Python dictionary and convert to `SimulationConfig`:

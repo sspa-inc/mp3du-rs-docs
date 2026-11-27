@@ -174,7 +174,13 @@ Each step evaluates the velocity at the particle, at $\mathbf{X}+\Delta\mathbf{Y
 
 ### Deterministic Seeding
 
-Random number generators are seeded deterministically by particle ID, not by thread identity. This ensures that trajectories are reproducible on the same computer, regardless of the number of parallel threads; between platforms they can differ (see [Results on Different Platforms](../getting-started/install.md#results-on-different-platforms)). Each particle uses 3 independent ChaCha8 streams, which give the one random vector of each step.
+Random numbers are seeded deterministically, never by thread, so a run repeated on the same computer gives the same trajectories, whatever the number of threads; between platforms they can differ (see [Results on Different Platforms](../getting-started/install.md#results-on-different-platforms)). Each particle uses 3 independent ChaCha8 streams, which give the one random vector of each step. Since 0.1.10 the streams are keyed as follows (the same for the GSDE and Itô):
+
+- **Without a `seed`** (the default): by the particle's ID and its start x and y. A particle restarted from where an earlier run left it, with the same ID, starts from a new point and so draws new numbers. Until 0.1.9 the ID alone was the key, and a chain of restarts with the same IDs replayed the same draws: N restarts gave up to N times the variance.
+- **With a `seed`** in the configuration: by the seed and the particle's ID, wherever it starts. Runs with the same seed and IDs share their draws (common random numbers), also through a chain of restarts, so two flow scenarios, or the runs of a finite-difference derivative, differ by the flow and not by the noise. A new seed gives an independent realization. **In a chain of restarts, give each run its own seed** (for example the stress period's number) and every scenario the same seeds: the same seed in successive runs of a chain replays the draws.
+- **In both:** the tracking direction, so a backward run does not reuse a forward run's draws, and a count of repeated IDs, so particles given the same ID in one run do not share draws.
+
+Without a seed, common random numbers hold within one run but not through a chain of restarts: the restart points are results of the previous run and differ between scenarios. A particle that moved only vertically, with no horizontal displacement at all, replays its draws when restarted without a seed.
 
 ---
 
@@ -243,7 +249,7 @@ The Itô method requires **8 extra velocity evaluations** per step (one at the p
 
 ### Deterministic Seeding
 
-Each particle uses 3 independent ChaCha8 RNG streams (one per spatial dimension), seeded deterministically by particle ID. As with the GSDE, trajectories are reproducible on the same computer but can differ between platforms (see [Results on Different Platforms](../getting-started/install.md#results-on-different-platforms)).
+Each particle uses 3 independent ChaCha8 RNG streams (one per spatial dimension), keyed as for the GSDE: by the particle's ID and start x and y, or by the `seed` and the ID (see [Deterministic Seeding](#deterministic-seeding) under the GSDE). As with the GSDE, trajectories are reproducible on the same computer but can differ between platforms (see [Results on Different Platforms](../getting-started/install.md#results-on-different-platforms)).
 
 ---
 

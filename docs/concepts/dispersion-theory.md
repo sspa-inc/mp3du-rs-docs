@@ -67,7 +67,7 @@ The GSDE of LaBolle et al. (2000) instead evaluates the dispersion at trial poin
 
 ### Implementation Details
 
-- Random numbers are generated using a **deterministic ChaCha8 RNG** seeded by particle ID, so a run repeated on the same computer gives the same trajectories; between platforms they can differ (see [Results on Different Platforms](../getting-started/install.md#results-on-different-platforms))
+- Random numbers are generated using a **deterministic ChaCha8 RNG** keyed by the particle ID and its start x and y, or by the configuration's `seed` and the ID (see [Deterministic Seeding](../reference/dispersion-methods.md#deterministic-seeding)), so a run repeated on the same computer gives the same trajectories; between platforms they can differ (see [Results on Different Platforms](../getting-started/install.md#results-on-different-platforms))
 - Each particle receives an independent random stream, and one random vector drives all the trial points of a step
 - The Wiener increment is drawn from $\mathcal{N}(0, \Delta t)$ per dimension
 - Trial points are reached the way the displacement itself is (since 0.1.8): vertically through the wet cells, then horizontally across the cells, reflected at faces and edges with no wet cell beyond, so that a trial point beyond such a face or edge is taken at its mirror image. Each takes the dispersivities and porosity of the cell it lies in

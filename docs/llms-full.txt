@@ -1034,6 +1034,12 @@ def run_simulation(
       "type": "number",
       "enum": [1.0, -1.0],
       "description": "Tracking direction. Use 1.0 for forward tracking (particles move downgradient / in the direction of flow) or -1.0 for backward tracking (particles move upgradient / against the flow direction). No other value is accepted; 1 and -1 written as integers are the same values and are accepted."
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 18446744073709551615,
+      "description": "Seed of the dispersion's random numbers (since 0.1.10). Without it, a particle's draws are keyed by its ID and start x and y, so a particle restarted from where it was left draws new numbers by itself. With it, they are keyed by the seed and the ID: runs with the same seed and IDs share their draws (common random numbers, for scenarios or finite-difference derivatives, also through a chain of restarts), and a new seed gives an independent realization. In a chain of restarts give each run its own seed, for example the stress period's number: the same seed in successive runs replays the draws."
     }
   },
   "additionalProperties": false

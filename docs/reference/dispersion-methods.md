@@ -180,7 +180,9 @@ Random numbers are seeded deterministically, never by thread, so a run repeated 
 - **With a `seed`** in the configuration: by the seed and the particle's ID, wherever it starts. Runs with the same seed and IDs share their draws (common random numbers), also through a chain of restarts, so two flow scenarios, or the runs of a finite-difference derivative, differ by the flow and not by the noise. A new seed gives an independent realization. **In a chain of restarts, give each run its own seed** (for example the stress period's number) and every scenario the same seeds: the same seed in successive runs of a chain replays the draws.
 - **In both:** the tracking direction, so a backward run does not reuse a forward run's draws, and a count of repeated IDs, so particles given the same ID in one run do not share draws.
 
-Without a seed, common random numbers hold within one run but not through a chain of restarts: the restart points are results of the previous run and differ between scenarios. A particle that moved only vertically, with no horizontal displacement at all, replays its draws when restarted without a seed.
+Without a seed, common random numbers hold within one run but not through a chain of restarts: the restart points are results of the previous run and differ between scenarios. Without a seed, draws are also replayed by a particle that moved only vertically, with no horizontal displacement at all; by a slow particle restarted from a file with rounded positions (few decimals, float32, a DBF field) whose saved x and y round back to its last start; and by a release repeated from the same points with the same IDs, such as one run per pulse. Keep full double precision in restart files, and give each pulse its own seed or its own IDs.
+
+The seed is a whole number from 0 to 18446744073709551615, written as an integer or with a zero fraction (`12.0`); any other value is refused with an error that names the seed.
 
 ---
 

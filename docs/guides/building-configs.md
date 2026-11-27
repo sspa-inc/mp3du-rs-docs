@@ -93,7 +93,7 @@ See the [Schema Reference](../reference/schema-reference.md) for the complete co
 
 ## Required Fields
 
-All top-level fields and most nested fields are required. The capture block may omit `capture.capture_radius` (strong-sink behaviour) and the advanced `capture.face_epsilon` override. Every other field shown in the minimal examples must be explicitly specified.
+All top-level fields except the optional `seed` (since 0.1.10), and most nested fields, are required. The capture block may omit `capture.capture_radius` (strong-sink behaviour) and the advanced `capture.face_epsilon` override. Every other field shown in the minimal examples must be explicitly specified.
 
 | Field | Type | Constraints | Description |
 |-------|------|-------------|-------------|
@@ -106,6 +106,7 @@ All top-level fields and most nested fields are required. The capture block may 
 | `adaptive` | object | See below | Adaptive stepping parameters |
 | `dispersion` | object | See below | Dispersion configuration |
 | `capture` | object | See below | Termination criteria |
+| `seed` | integer, optional | 0 to 18446744073709551615 | Seed of the dispersion's random numbers (since 0.1.10); see [Deterministic Seeding](../reference/dispersion-methods.md#deterministic-seeding) |
 
 ### Solver
 

@@ -140,6 +140,19 @@ Status: `CapturedByBoundary`.
 The `face_epsilon` parameter (default: $10^{-6}$) is configured in the
 `capture` block of `SimulationConfig`.
 
+### Where the Capture Is Recorded
+
+The checks run where each advective step ends. Since 0.1.10, a step that
+ends in a capture of classes 1 to 3 (a cell entered through a side face,
+or a well's capture circle) is cut back to the point where the capture
+begins: the cell's face, or the circle. The time is cut in the same
+proportion. Steps that end beyond a top or bottom face have been cut at the
+face since 0.1.7. Up to 0.1.9, as in mod-PATH3DU 2.1.9, the particle was
+captured where the step ended. That was up to one step inside the cell, and
+the capture time was late by the rest of the step. A particle released
+inside a capturing cell is still captured where its first step ends.
+Captures by a drift element (water-level-map runs) are not cut.
+
 ### Mutual Exclusivity
 
 Each priority level is checked in order. Once a match is found, no

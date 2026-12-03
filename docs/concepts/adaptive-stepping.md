@@ -72,7 +72,7 @@ The safety factor $S < 1$ makes step size adjustments **conservative**. Without 
 The step size scaling is clamped to prevent extreme changes:
 
 - `min_scale` — the smallest allowed scaling factor (e.g., 0.2 means the step can shrink to at most 1/5th)
-- `max_scale` — the largest allowed scaling factor (e.g., 5.0 means the step can grow to at most 5×). The embedded solvers (`DormandPrince`, `CashKarp` and the Verner solvers) also never grow a step more than fourfold, as mod-PATH3DU's Dormand-Prince does; `Rk4StepDoubling` grows it by up to `max_scale`.
+- `max_scale` — the largest allowed scaling factor (e.g., 5.0 means the step can grow to at most 5×). The embedded solvers (`DormandPrince`, `CashKarp` and the Verner solvers) also never grow a step more than fourfold, as mod-PATH3DU's Dormand-Prince does. Since 0.1.10 so does `Rk4StepDoubling`, as in mod-PATH3DU's RK4 step doubling. Up to 0.1.9 it grew a step by up to `max_scale`, so values of `max_scale` above 4 no longer have any effect.
 
 These limits prevent pathological behaviour where a single unusual step causes the algorithm to overshoot or collapse the step size.
 

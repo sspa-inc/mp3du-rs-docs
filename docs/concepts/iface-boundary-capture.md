@@ -149,9 +149,16 @@ begins: the cell's face, or the circle. The time is cut in the same
 proportion. Steps that end beyond a top or bottom face have been cut at the
 face since 0.1.7. Up to 0.1.9, as in mod-PATH3DU 2.1.9, the particle was
 captured where the step ended. That was up to one step inside the cell, and
-the capture time was late by the rest of the step. A particle released
-inside a capturing cell is still captured where its first step ends.
-Captures by a drift element (water-level-map runs) are not cut.
+the capture time was late by the rest of the step.
+
+- A step that crosses two capturing cells is captured by the first it
+  enters.
+- A cell on the model's edge ends its particles at its inner face.
+- A particle released inside a capturing cell, or carried into one by a
+  dispersive displacement, is still captured where its next advective step
+  ends.
+- A step that passes through a capture and ends outside it is not captured.
+- Captures by a drift element (water-level-map runs) are not cut.
 
 ### Mutual Exclusivity
 
